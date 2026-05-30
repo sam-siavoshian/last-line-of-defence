@@ -1,0 +1,8 @@
+# macOS
+.DS_Store
+
+# Run workspaces created by the skill (artifacts, ledgers, reports)
+.last-line-of-defence/
+
+# Packaged skill artifacts
+*.skill
