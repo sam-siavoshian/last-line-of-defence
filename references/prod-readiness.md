@@ -23,6 +23,7 @@ Never mark PASS without an artifact. "Looks fine" is a GAP, not a PASS.
 - Failure modes handled: third-party API down, rate-limited, timeout, malformed response, partial failure. Evidence: fault-injection runs (see chaos-and-safety.md).
 - Tests exist and actually test (coverage + mutation). Evidence: coverage report + mutation kill rate.
 - Concurrency and race conditions tested under real parallel load, not single-user happy path. Evidence: load run output + logs showing no corruption. This is critical wherever shared state exists.
+- Tests are real, not count theater: production-shaped inputs, assert real outcomes and the negative case, deterministic across repeated randomized runs, honest mocking. A test count is not evidence. Evidence: test-quality audit (see test-quality.md), with STRONG/WEAK/FAKE per critical path.
 
 ## Resilience and background jobs  (critical where jobs/crons/workers exist)
 

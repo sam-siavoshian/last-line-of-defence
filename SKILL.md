@@ -19,6 +19,7 @@ Prove, with saved evidence, that a change is safe to serve 100% of production tr
 4. **The verdict cannot be READY while a critical gap is open.** If something important could not be verified, it goes in the gap ledger and the verdict is NOT READY (or READY WITH CAVEATS only for non-critical gaps the user accepts).
 5. **Escalate at three strikes.** If a fix will not hold after three honest attempts, stop and escalate. Bad work is worse than no work.
 6. **Do not hunt for loopholes to finish faster.** Time, agent count, and token cost are not constraints. Skimping is the one thing you are here to prevent. If you feel the urge to skip a step "because it is probably fine," that is the exact moment to run the step.
+7. **A test count is not a result.** 200 passing tests prove nothing if they assert nothing. Judge tests by what they would catch and whether they look like production, never by how many are green. Read the tests, do not count them.
 
 If you ever catch yourself about to report success without an artifact to point at, stop. That is the drift this skill exists to kill.
 
@@ -92,14 +93,17 @@ Delegate the specialist work instead of reinventing it:
 - **Browser QA and user-flow dogfooding** for web apps: run the `qa` or `browse` skill.
 - **Dependency docs vs code**: Nia (`jarvis_search`, `nia` CLI) and context7 for current docs, plus a known-footguns sweep (GitHub issues, changelogs, Reddit) for the libraries in play.
 
+Any test you write or rely on must be production-shaped, not a happy-path stub: real data, real assertions, deterministic. See `references/test-quality.md`.
+
 ### Phase 5: anti-gaming pass
 
-This is what separates real testing from theater. All four are required. Full detail in `references/protocol.md`.
+This is what separates real testing from theater. All five are required. Full detail in `references/protocol.md` and `references/test-quality.md`.
 
 1. **Coverage + mutation.** Get real coverage numbers. Then run mutation testing: inject faults into the code and confirm the suite catches them. Tests that pass no matter what are not tests.
-2. **Adversarial refutation.** For each PASS claim, spawn independent skeptic agents whose job is to break it. A claim survives only if the majority cannot refute it. Default to disbelief.
-3. **Ledger reconciliation.** Walk every row of the ledger. If a claimed pass has no artifact on disk, strike it and treat it as unverified. Re-run it or move it to the gap ledger.
-4. **Honest gap ledger.** Write down everything that could not be verified and why (service unreachable, no creds, env missing, hardware absent, flaky to reproduce). This list is non-negotiable and goes in the report.
+2. **Test reality + reliability.** Read the tests, do not count them. A test count is not a result. Audit whether the tests use production-shaped inputs, assert real outcomes and the negative case, and stay deterministic across repeated randomized runs. Classify each critical path's tests STRONG, WEAK, or FAKE, and rewrite the weak and fake ones into production-shaped tests. See `references/test-quality.md`.
+3. **Adversarial refutation.** For each PASS claim, spawn independent skeptic agents whose job is to break it. A claim survives only if the majority cannot refute it. Default to disbelief.
+4. **Ledger reconciliation.** Walk every row of the ledger. If a claimed pass has no artifact on disk, strike it and treat it as unverified. Re-run it or move it to the gap ledger.
+5. **Honest gap ledger.** Write down everything that could not be verified and why (service unreachable, no creds, env missing, hardware absent, flaky to reproduce). This list is non-negotiable and goes in the report.
 
 ### Phase 6: verdict
 
@@ -134,6 +138,7 @@ After the batch of fixes, re-run the affected playbook sections and the verdict.
 Read these as the phases call for them, not all up front.
 
 - `references/protocol.md`: the anti-gaming machinery in detail: evidence ledger rules, adversarial refutation protocol, coverage and mutation specifics, the honesty gate.
+- `references/test-quality.md`: how to judge tests by quality, not count. Production-shaped tests, assertion strength, the weak-test smell catalog, flakiness, mock honesty, and the STRONG/WEAK/FAKE verdict.
 - `references/prod-readiness.md`: the full prod-readiness checklist and the verdict rules. The rubric the report is graded against.
 - `references/orchestration.md`: risk scoring, fleet sizing, Workflow fan-out patterns, the delegation map, and the Nia/context7 docs-vs-code method.
 - `references/chaos-and-safety.md`: the fault-injection catalog and the production-safety boundary. Read before any chaos or destructive test.

@@ -23,6 +23,18 @@ The spine of the run. Open this at the start and add a row for every claim, from
 - Mutation kill rate on changed lines: <%>, report: <path>
 - Surviving mutants (each is a finding): <list or none>
 
+## Test quality (count is not a score)
+
+Classify the tests on each critical path. The number of passing tests is not evidence.
+
+| critical path | tests reviewed | STRONG / WEAK / FAKE | why | flaky over N runs? |
+|---------------|----------------|----------------------|-----|--------------------|
+| | | | | |
+
+- Flakiness loop: ran <which tests> <N>x, randomized order, result: <deterministic / flaked X of N>.
+- Property / fuzz: <what was generated, which invariant held or broke>.
+- Weak or fake tests found: <list>. Rewritten to production shape: <commits>.
+
 ## Gap ledger
 
 Everything that could not be verified, with the reason and criticality. This feeds the report.
@@ -43,3 +55,6 @@ Check each. Any "yes" must be fixed before the verdict.
 - [ ] Any skeptic pass assumed rather than actually spawned?
 - [ ] Any flaky test marked PASS on a lucky green?
 - [ ] Any whole category (concurrency, failure modes, security) skipped because the happy path worked?
+- [ ] Did I report a test COUNT as if it were a quality signal? (count is not a score)
+- [ ] Any test on a critical path that asserts nothing real, only checks a mock, or silently skips when creds are missing?
+- [ ] Did I actually run the flakiness loop, or assume determinism?

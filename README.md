@@ -39,14 +39,15 @@ It also triggers on "battle test this", "torture test", and "prove it ships", an
 
 Throwaway probes (one-off curls, scratch scripts) are deleted. Real tests stay.
 
-## The four gates
+## The five gates
 
-A pass has to clear all four before the verdict can be READY:
+A pass has to clear all five before the verdict can be READY:
 
 1. **Evidence ledger.** Every PASS links to a saved artifact: the curl request and response, the test output, the coverage report, a screenshot. No file on disk, no pass.
 2. **Adversarial verifiers.** Independent agents, told to disbelieve, try to break each pass. It survives only if the majority cannot.
 3. **Coverage plus mutation.** Mutation testing flips the code and checks that the tests notice. It proves the tests actually test, instead of trusting a coverage percentage.
-4. **Honest gap ledger.** Anything unverified is written down. A critical gap left open forces NOT READY. The skill cannot round "probably fine" up to "ready".
+4. **Test reality.** It reads the tests, not the count. A test that asserts nothing, only checks a mock, or silently skips is a finding. Weak and fake tests get rewritten to look like production: real data, real assertions, deterministic across repeated runs. 200 green tests prove nothing if they test nothing.
+5. **Honest gap ledger.** Anything unverified is written down. A critical gap left open forces NOT READY. The skill cannot round "probably fine" up to "ready".
 
 ## Adaptive playbooks
 

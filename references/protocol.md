@@ -105,6 +105,10 @@ If a full mutation run is too slow for the whole repo, scope it to the changed f
 
 If the project has no test framework or no mutation tool, that is a gap, not a pass. Install what is reasonable for the stack, or write the tests with a framework, and record what you did. Never report "tests pass" when there are no tests.
 
+### Coverage and mutation are not enough
+
+Coverage says the code ran. Mutation says the tests would notice a change. Neither tells you whether the tests look like production or assert real outcomes, and neither is a test count. Audit test quality directly: production-shaped inputs, assertion strength, flakiness, and mock honesty. See `test-quality.md`. A test count is never evidence of quality.
+
 ---
 
 ## 4. The honesty gate (gap ledger)
